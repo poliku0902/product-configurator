@@ -7,7 +7,7 @@ the key light by hand — all without a single React re-render of the scene grap
 **Stack:** React 19 · TypeScript · Vite · `@react-three/fiber` · `@react-three/drei`
 · `postprocessing` · zustand + zundo · Tailwind CSS v4
 
-**Live:** https://78d0af5626ce4da49871d53658701fd0.sg.agentos-app.run
+**Live:** https://product-configurator-joshuwa1.vercel.app
 **Source:** https://github.com/poliku0902/product-configurator
 
 ```bash
@@ -19,7 +19,27 @@ npm run verify     # browser verification suite (needs a server on :4173)
 ```
 
 The deployed build is the static `dist/` output. `npm run verify` passes 30/30
-against both `localhost` and the live URL above.
+against `localhost`, the published preview, and the Vercel production URL.
+
+### Deployment notes
+
+Two things worth knowing about the Vercel project:
+
+- **Deployment Protection must stay off.** Vercel turns on *Vercel
+  Authentication* by default for new projects, which gates every request —
+  including static assets — behind a Vercel login. The build goes green and the
+  site looks fine to you while being invisible to everyone else. Check with
+  `curl -s -D - -o /dev/null <url> | grep -i location`; a `302` to
+  `vercel.com/sso-api` means it's gated.
+- **Use the production alias, not the deployment URL.** The alias
+  (`product-configurator-joshuwa1.vercel.app`) always points at the latest
+  production deploy. The per-deployment hostname contains a build hash and is
+  frozen to that build.
+
+Cache headers from `vercel.json`, confirmed live: hashed files under `/assets/`
+are `max-age=31536000, immutable`; `aura-one.glb` is `max-age=604800`; HTML is
+`max-age=0, must-revalidate`; `nosniff` and a referrer policy are applied to
+everything.
 
 ---
 
