@@ -1,0 +1,306 @@
+{
+  "base": "https://78d0af5626ce4da49871d53658701fd0.sg.agentos-app.run",
+  "checks": [
+    {
+      "name": "WebGL context created",
+      "pass": true,
+      "detail": "renderer exposed"
+    },
+    {
+      "name": "All 5 zones bound to materials",
+      "pass": true,
+      "detail": "5 of 5"
+    },
+    {
+      "name": "Scene drawn (measured bypassing the composer)",
+      "pass": true,
+      "detail": "11 calls · 28,930 triangles"
+    },
+    {
+      "name": "Framebuffer is not a flat fill",
+      "pass": true,
+      "detail": "287 distinct colours · 5.0% lit"
+    },
+    {
+      "name": "Background is a single flat colour (dark)",
+      "pass": true,
+      "detail": "dominant 13,13,12 = 71.2% of frame"
+    },
+    {
+      "name": "Render instrumentation is live",
+      "pass": true,
+      "detail": "ViewTabs rendered 1× before reset"
+    },
+    {
+      "name": "Swatch click mutates the material",
+      "pass": true,
+      "detail": "#7a8b6f → #6e2b2b"
+    },
+    {
+      "name": "Colour change reaches the screen",
+      "pass": true,
+      "detail": "framebuffer c9302eeb → 46ce32cc"
+    },
+    {
+      "name": "Colour-only edit causes no shader recompile",
+      "pass": true,
+      "detail": "material.version 1 → 1"
+    },
+    {
+      "name": "ViewTabs did not re-render on a colour change",
+      "pass": true,
+      "detail": "renderCounts after change: {}"
+    },
+    {
+      "name": "Finish swap changes metalness and roughness map",
+      "pass": true,
+      "detail": "metalness 0 → 1 · roughnessMap false → true"
+    },
+    {
+      "name": "Camera transition moves the camera",
+      "pass": true,
+      "detail": "[2.31,1.09,3.06] → [4.12,0.07,0.07]"
+    },
+    {
+      "name": "Hero framed at 1440×900",
+      "pass": true,
+      "detail": "x[0.331,0.690] y[0.194,0.860]"
+    },
+    {
+      "name": "Front framed at 1440×900",
+      "pass": true,
+      "detail": "x[0.244,0.755] y[0.118,0.881]"
+    },
+    {
+      "name": "Profile framed at 1440×900",
+      "pass": true,
+      "detail": "x[0.423,0.585] y[0.174,0.887]"
+    },
+    {
+      "name": "Top framed at 1440×900",
+      "pass": true,
+      "detail": "x[0.248,0.760] y[0.290,0.758]"
+    },
+    {
+      "name": "Hero framed at 390×844",
+      "pass": true,
+      "detail": "x[0.154,0.867] y[0.329,0.697]"
+    },
+    {
+      "name": "Front framed at 390×844",
+      "pass": true,
+      "detail": "x[0.097,0.900] y[0.324,0.674]"
+    },
+    {
+      "name": "Profile framed at 390×844",
+      "pass": true,
+      "detail": "x[0.231,0.790] y[0.174,0.886]"
+    },
+    {
+      "name": "Top framed at 390×844",
+      "pass": true,
+      "detail": "x[0.149,0.854] y[0.425,0.610]"
+    },
+    {
+      "name": "Detail view is a genuine close-up",
+      "pass": true,
+      "detail": "16.4% of frame covered"
+    },
+    {
+      "name": "Page reaches a genuinely idle state",
+      "pass": true,
+      "detail": "quiet after 2s of polling"
+    },
+    {
+      "name": "Render loop is in demand mode",
+      "pass": true,
+      "detail": "frameloop = demand"
+    },
+    {
+      "name": "Zero renders while idle (5s)",
+      "pass": true,
+      "detail": "0 gl.render() calls while nothing changed"
+    },
+    {
+      "name": "Config serialised into the URL",
+      "pass": true,
+      "detail": "?z=6e2b2b-2e3135-1b2430-8e9297-ff7a00&f=b-f-l-b-m&v=detail&l=studio%"
+    },
+    {
+      "name": "Theme toggle switches to light",
+      "pass": true,
+      "detail": "html class theme-light = true"
+    },
+    {
+      "name": "Background is a single flat colour (light)",
+      "pass": true,
+      "detail": "dominant 251,248,243 = 71.2% of frame"
+    },
+    {
+      "name": "No uncaught page errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "No console errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Still rendering after the full pass",
+      "pass": true,
+      "detail": "11 calls · 28,930 triangles"
+    }
+  ],
+  "frames": {
+    "first": {
+      "drawCalls": 11,
+      "triangles": 28930,
+      "distinctColors": 287,
+      "litPixelRatio": 0.0502,
+      "bounds": {
+        "minX": 0.3299,
+        "minY": 0.1944,
+        "maxX": 0.6896,
+        "maxY": 0.8589
+      },
+      "pixelHash": "8d682425",
+      "width": 1440,
+      "height": 900
+    },
+    "afterColorChange": {
+      "drawCalls": 11,
+      "triangles": 28930,
+      "distinctColors": 276,
+      "litPixelRatio": 0.0504,
+      "bounds": {
+        "minX": 0.3299,
+        "minY": 0.1944,
+        "maxX": 0.6896,
+        "maxY": 0.86
+      },
+      "pixelHash": "46ce32cc",
+      "width": 1440,
+      "height": 900
+    },
+    "final": {
+      "drawCalls": 11,
+      "triangles": 28930,
+      "distinctColors": 292,
+      "litPixelRatio": 0.0452,
+      "bounds": {
+        "minX": 0.1538,
+        "minY": 0.3294,
+        "maxX": 0.8667,
+        "maxY": 0.6967
+      },
+      "pixelHash": "b4d7bb35",
+      "width": 390,
+      "height": 844
+    }
+  },
+  "background": {
+    "dark": {
+      "dominant": "13,13,12",
+      "share": 0.7119567901234568,
+      "distinct": 8907
+    },
+    "light": {
+      "dominant": "251,248,243",
+      "share": 0.7121689814814814,
+      "distinct": 9488
+    }
+  },
+  "framedViews": [
+    {
+      "view": "Hero",
+      "viewport": "1440x900",
+      "inside": true,
+      "bounds": {
+        "minX": 0.3306,
+        "minY": 0.1944,
+        "maxX": 0.6896,
+        "maxY": 0.86
+      }
+    },
+    {
+      "view": "Front",
+      "viewport": "1440x900",
+      "inside": true,
+      "bounds": {
+        "minX": 0.2444,
+        "minY": 0.1178,
+        "maxX": 0.7549,
+        "maxY": 0.8811
+      }
+    },
+    {
+      "view": "Profile",
+      "viewport": "1440x900",
+      "inside": true,
+      "bounds": {
+        "minX": 0.4229,
+        "minY": 0.1744,
+        "maxX": 0.5847,
+        "maxY": 0.8867
+      }
+    },
+    {
+      "view": "Top",
+      "viewport": "1440x900",
+      "inside": true,
+      "bounds": {
+        "minX": 0.2479,
+        "minY": 0.29,
+        "maxX": 0.7597,
+        "maxY": 0.7578
+      }
+    },
+    {
+      "view": "Hero",
+      "viewport": "390x844",
+      "inside": true,
+      "bounds": {
+        "minX": 0.1538,
+        "minY": 0.3294,
+        "maxX": 0.8667,
+        "maxY": 0.6967
+      }
+    },
+    {
+      "view": "Front",
+      "viewport": "390x844",
+      "inside": true,
+      "bounds": {
+        "minX": 0.0974,
+        "minY": 0.3235,
+        "maxX": 0.9,
+        "maxY": 0.6742
+      }
+    },
+    {
+      "view": "Profile",
+      "viewport": "390x844",
+      "inside": true,
+      "bounds": {
+        "minX": 0.2308,
+        "minY": 0.1742,
+        "maxX": 0.7897,
+        "maxY": 0.8863
+      }
+    },
+    {
+      "view": "Top",
+      "viewport": "390x844",
+      "inside": true,
+      "bounds": {
+        "minX": 0.1487,
+        "minY": 0.4254,
+        "maxX": 0.8538,
+        "maxY": 0.6102
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": []
+}
