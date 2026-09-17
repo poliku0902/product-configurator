@@ -8,6 +8,7 @@ the key light by hand — all without a single React re-render of the scene grap
 · `postprocessing` · zustand + zundo · Tailwind CSS v4
 
 **Live:** https://78d0af5626ce4da49871d53658701fd0.sg.agentos-app.run
+**Source:** https://github.com/poliku0902/product-configurator
 
 ```bash
 npm install
@@ -237,12 +238,19 @@ are immutable for a year, the un-hashed `aura-one.glb` for a week, plus
 Import the repo at [vercel.com/new](https://vercel.com/new) and accept the
 defaults — Vite is detected, `npm run build` runs, `dist/` is served. No
 environment variables are needed; the app has no backend and no runtime config.
+Connecting it this way means every future `git push` redeploys automatically,
+with a preview URL per branch.
 
-Or from the CLI:
+Or, for a one-off deploy from the CLI:
 
 ```bash
+npx vercel login
 npx vercel --prod
 ```
+
+The CLI route produces a standalone deployment with no Git link, so pushes to
+`main` will **not** update it. Prefer the import flow unless you specifically
+want a throwaway.
 
 ### The published preview link
 
