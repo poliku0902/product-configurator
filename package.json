@@ -12,7 +12,8 @@
     "preview": "vite preview --port 4173",
     "typecheck": "tsc --noEmit",
     "asset": "node scripts/build-model.mjs",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "gif": "node scripts/make-gif.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.8",
@@ -31,7 +32,9 @@
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.186.0",
     "@vitejs/plugin-react": "^6.1.1",
+    "gifenc": "^1.0.3",
     "playwright": "^1.63.0",
+    "pngjs": "^7.0.0",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2",
     "vite": "^8.3.0"

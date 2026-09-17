@@ -3,6 +3,8 @@
 An interactive 3D configurator for a pair of headphones that don't exist. Pick a colour and
 finish for each part, switch between camera angles, and drag the key light around.
 
+![AURA One demo](demo.gif)
+
 **Live:** https://product-configurator-joshuwa1.vercel.app
 **Source:** https://github.com/poliku0902/product-configurator
 
@@ -16,6 +18,7 @@ npm run asset      # regenerate public/models/aura-one.glb
 npm run dev        # http://localhost:5173
 npm run build      # typecheck + production build
 npm run verify     # browser tests, needs a server on :4173
+npm run gif        # re-record demo.gif from the live site
 ```
 
 ## The main idea
@@ -213,6 +216,7 @@ Two things that bit me here:
 scripts/
   build-model.mjs        generates the .glb from primitives
   verify.mjs             browser test suite
+  make-gif.mjs           records and encodes demo.gif
 src/
   config/                manifest, palette, finishes, views - all data, no logic
   store/                 zustand store, URL serialisation, bootstrap
