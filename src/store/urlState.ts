@@ -1,7 +1,13 @@
 import { FINISHES, type FinishId } from '../config/finishes'
 import { VIEW_BY_ID, type ViewId } from '../config/views'
 import { ZONES } from '../config/product.manifest'
-import { DEFAULT_LIGHTING, defaultConfig, type ConfigSnapshot, type EnvPreset } from './types'
+import {
+  DEFAULT_LIGHTING,
+  LIGHTING_LIMITS,
+  defaultConfig,
+  type ConfigSnapshot,
+  type EnvPreset,
+} from './types'
 
 const STORAGE_KEY = 'aura-one:config:v1'
 
@@ -76,16 +82,40 @@ export function parseConfig(search: string): { config: ConfigSnapshot; matched: 
     const intensity = Number(intensityRaw)
     const azimuth = Number(azimuthRaw)
     const elevation = Number(elevationRaw)
-    if (Number.isFinite(intensity)) config.lighting.intensity = clamp(intensity, 0, 2.5)
-    if (Number.isFinite(azimuth)) config.lighting.azimuth = clamp(azimuth, 0, 360)
-    if (Number.isFinite(elevation)) config.lighting.elevation = clamp(elevation, 5, 85)
+    if (Number.isFinite(intensity)) {
+      config.lighting.intensity = clamp(
+        intensity,
+        LIGHTING_LIMITS.intensity.min,
+        LIGHTING_LIMITS.intensity.max,
+      )
+    }
+    if (Number.isFinite(azimuth)) {
+      config.lighting.azimuth = clamp(
+        azimuth,
+        LIGHTING_LIMITS.azimuth.min,
+        LIGHTING_LIMITS.azimuth.max,
+      )
+    }
+    if (Number.isFinite(elevation)) {
+      config.lighting.elevation = clamp(
+        elevation,
+        LIGHTING_LIMITS.elevation.min,
+        LIGHTING_LIMITS.elevation.max,
+      )
+    }
 
     if (accentRaw && /^[0-9a-f]{6}$/i.test(accentRaw)) {
       config.lighting.accent = `#${accentRaw.toLowerCase()}`
     }
 
     const accentStrength = Number(accentStrengthRaw)
-    if (Number.isFinite(accentStrength)) config.lighting.accentStrength = clamp(accentStrength, 0, 2)
+    if (Number.isFinite(accentStrength)) {
+      config.lighting.accentStrength = clamp(
+        accentStrength,
+        LIGHTING_LIMITS.accentStrength.min,
+        LIGHTING_LIMITS.accentStrength.max,
+      )
+    }
     matched = true
   }
 

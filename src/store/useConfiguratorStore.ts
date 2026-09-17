@@ -9,7 +9,6 @@ import {
   DEFAULT_LIGHTING,
   type ConfigSnapshot,
   type LightingState,
-  type ZoneSelection,
 } from './types'
 
 export type Quality = 'high' | 'low'
@@ -104,19 +103,10 @@ export const useConfiguratorStore = create<ConfiguratorState>()(
   ),
 )
 
-/* ------------------------------------------------------------------ *
- * Selectors — kept here so components subscribe to the narrowest slice
- * they can. A colour drag fires ~60 updates/second; anything wider would
- * re-render the whole panel on every one of them.
- * ------------------------------------------------------------------ */
-export const selectZones = (s: ConfiguratorState) => s.zones
-export const selectZone = (zone: ZoneId) => (s: ConfiguratorState): ZoneSelection => s.zones[zone]
-export const selectView = (s: ConfiguratorState) => s.view
-export const selectLighting = (s: ConfiguratorState) => s.lighting
-export const selectUi = (s: ConfiguratorState) => s.ui
-export const selectActiveZone = (s: ConfiguratorState) => s.ui.activeZone
-export const selectTheme = (s: ConfiguratorState) => s.ui.theme
-export const selectQuality = (s: ConfiguratorState) => s.ui.quality
-
-/** Imperative access for code that lives outside React (the material registry). */
-export const configuratorStore = useConfiguratorStore
+/*
+ * Components subscribe with an inline selector — `useConfiguratorStore((s) =>
+ * s.ui.theme)` — rather than through shared selector functions. That keeps each
+ * subscription visibly next to the one value it reads, which matters here: a
+ * colour drag fires ~60 updates/second, and a selector that returns a fresh
+ * object would re-render the panel on every one of them.
+ */

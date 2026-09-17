@@ -61,10 +61,6 @@ export function getMaterial(zone: ZoneId): THREE.MeshStandardMaterial | undefine
   return registry.get(zone)
 }
 
-export function registrySize(): number {
-  return registry.size
-}
-
 /**
  * Materials and their maps are ours to dispose — react-three-fiber only
  * auto-disposes objects it created itself, and these are clones.

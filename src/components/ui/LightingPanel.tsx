@@ -1,4 +1,4 @@
-import { ENV_PRESETS } from '../../store/types'
+import { ENV_PRESETS, LIGHTING_LIMITS } from '../../store/types'
 import { useConfiguratorStore } from '../../store/useConfiguratorStore'
 import { LightDirectionDial } from './LightDirectionDial'
 import { Chip, SectionLabel } from './primitives'
@@ -32,9 +32,9 @@ export function LightingPanel() {
         <SectionLabel hint={`${intensity.toFixed(2)}×`}>Environment intensity</SectionLabel>
         <input
           type="range"
-          min={0}
-          max={2.5}
-          step={0.05}
+          min={LIGHTING_LIMITS.intensity.min}
+          max={LIGHTING_LIMITS.intensity.max}
+          step={LIGHTING_LIMITS.intensity.step}
           value={intensity}
           onChange={(event) => setLighting({ intensity: Number(event.target.value) })}
           className="w-full accent-[var(--color-accent)]"
@@ -64,9 +64,9 @@ export function LightingPanel() {
           </label>
           <input
             type="range"
-            min={0}
-            max={2}
-            step={0.05}
+            min={LIGHTING_LIMITS.accentStrength.min}
+            max={LIGHTING_LIMITS.accentStrength.max}
+            step={LIGHTING_LIMITS.accentStrength.step}
             value={accentStrength}
             aria-label="Accent rim strength"
             onChange={(event) => setLighting({ accentStrength: Number(event.target.value) })}

@@ -3,7 +3,7 @@ function channel(value: number): number {
   return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
 }
 
-export function relativeLuminance(hex: string): number {
+function relativeLuminance(hex: string): number {
   const clean = hex.replace('#', '')
   const full =
     clean.length === 3
@@ -26,11 +26,4 @@ export function relativeLuminance(hex: string): number {
  */
 export function contrastOn(hex: string): string {
   return relativeLuminance(hex) > 0.42 ? '#1a1208' : '#ffffff'
-}
-
-export function contrastRatio(a: string, b: string): number {
-  const la = relativeLuminance(a)
-  const lb = relativeLuminance(b)
-  const [light, dark] = la > lb ? [la, lb] : [lb, la]
-  return (light + 0.05) / (dark + 0.05)
 }

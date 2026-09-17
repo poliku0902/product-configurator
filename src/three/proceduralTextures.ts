@@ -181,8 +181,3 @@ export function getProceduralMap(id: ProceduralMapId, repeat: number): THREE.Dat
   cache.set(id, texture)
   return texture
 }
-
-export function disposeProceduralMaps() {
-  for (const texture of cache.values()) texture.dispose()
-  cache.clear()
-}

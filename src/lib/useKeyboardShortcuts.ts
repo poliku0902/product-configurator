@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
+import { VIEW_IDS } from '../config/views'
 import { useConfiguratorStore } from '../store/useConfiguratorStore'
-import { VIEW_IDS_ORDERED } from '../store/types'
 
 function isTypingTarget(target: EventTarget | null): boolean {
   const element = target as HTMLElement | null
@@ -39,8 +39,8 @@ export function useKeyboardShortcuts(): void {
       }
 
       const index = Number(event.key)
-      if (Number.isInteger(index) && index >= 1 && index <= VIEW_IDS_ORDERED.length) {
-        const target = VIEW_IDS_ORDERED[index - 1]
+      if (Number.isInteger(index) && index >= 1 && index <= VIEW_IDS.length) {
+        const target = VIEW_IDS[index - 1]
         if (target) useConfiguratorStore.getState().setView(target)
       }
     }

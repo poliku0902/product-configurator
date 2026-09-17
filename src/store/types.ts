@@ -49,11 +49,23 @@ export function defaultConfig(): ConfigSnapshot {
   return { zones, view: 'hero', lighting: { ...DEFAULT_LIGHTING } }
 }
 
+/**
+ * Bounds for the lighting controls.
+ *
+ * These are shared by the sliders, the dial and the URL parser on purpose: a
+ * hand-edited share link has to clamp to exactly the range the UI can
+ * represent, and two copies of these numbers would eventually disagree.
+ */
+export const LIGHTING_LIMITS = {
+  intensity: { min: 0, max: 2.5, step: 0.05 },
+  azimuth: { min: 0, max: 360, step: 1 },
+  elevation: { min: 5, max: 85, step: 1 },
+  accentStrength: { min: 0, max: 2, step: 0.05 },
+} as const
+
 export const ENV_PRESETS: readonly { id: EnvPreset; label: string; hint: string }[] = [
   { id: 'studio', label: 'Studio', hint: 'Neutral three-point' },
   { id: 'softbox', label: 'Softbox', hint: 'Broad and even' },
   { id: 'sunset', label: 'Sunset', hint: 'Warm low key' },
   { id: 'rim', label: 'Rim', hint: 'Hard backlight' },
 ]
-
-export const VIEW_IDS_ORDERED: readonly ViewId[] = ['hero', 'front', 'profile', 'detail', 'top']

@@ -89,8 +89,6 @@ export const PRODUCT = {
   currency: '₱',
 } as const
 
-export const ZONE_IDS = ZONES.map((z) => z.id)
-
 export function zoneById(id: ZoneId): ZoneDef {
   const zone = ZONES.find((z) => z.id === id)
   if (!zone) throw new Error(`Unknown zone: ${id}`)

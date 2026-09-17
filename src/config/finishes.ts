@@ -66,8 +66,6 @@ export const FINISHES: Record<FinishId, FinishDef> = {
 
 export const FINISH_IDS: readonly FinishId[] = ['matte', 'leather', 'brushed', 'fabric']
 
-export const FINISH_LIST: readonly FinishDef[] = FINISH_IDS.map((id) => FINISHES[id])
-
 /**
  * Zone-specific overrides. Typed as a *Partial* record on purpose: a plain
  * `Record<string, ...>` tells TypeScript the lookup can never be undefined, which

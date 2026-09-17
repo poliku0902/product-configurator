@@ -1,9 +1,9 @@
 import { useCallback, useRef, type PointerEvent as ReactPointerEvent } from 'react'
+import { LIGHTING_LIMITS } from '../../store/types'
 import { useConfiguratorStore } from '../../store/useConfiguratorStore'
 import { SectionLabel } from './primitives'
 
-const MIN_ELEVATION = 5
-const MAX_ELEVATION = 85
+const { min: MIN_ELEVATION, max: MAX_ELEVATION } = LIGHTING_LIMITS.elevation
 
 /**
  * Drag-to-aim key light.
@@ -111,9 +111,9 @@ export function LightDirectionDial() {
             <span className="sr-only">Key light azimuth in degrees</span>
             <input
               type="range"
-              min={0}
-              max={360}
-              step={1}
+              min={LIGHTING_LIMITS.azimuth.min}
+              max={LIGHTING_LIMITS.azimuth.max}
+              step={LIGHTING_LIMITS.azimuth.step}
               value={Math.round(azimuth)}
               onChange={(event) => setLighting({ azimuth: Number(event.target.value) })}
               className="w-full accent-[var(--color-accent)]"
@@ -125,7 +125,7 @@ export function LightDirectionDial() {
               type="range"
               min={MIN_ELEVATION}
               max={MAX_ELEVATION}
-              step={1}
+              step={LIGHTING_LIMITS.elevation.step}
               value={Math.round(elevation)}
               onChange={(event) => setLighting({ elevation: Number(event.target.value) })}
               className="w-full accent-[var(--color-accent)]"
