@@ -42,7 +42,9 @@ const FFMPEG =
 const here = dirname(fileURLToPath(import.meta.url))
 const tmpDir = resolve(here, '../.gif-tmp')
 const framesDir = join(tmpDir, 'frames')
-const outFile = resolve(here, '../demo.gif')
+const outFile = process.env.GIF_OUT
+  ? resolve(process.env.GIF_OUT)
+  : resolve(here, '../demo.gif')
 
 const WIDTH = Number(process.env.GIF_WIDTH ?? 640)
 const HEIGHT = Math.round((WIDTH * 9) / 16 / 2) * 2
