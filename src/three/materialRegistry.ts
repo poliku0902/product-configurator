@@ -11,9 +11,9 @@ import { ZONE_BY_MATERIAL, ZONES, type ZoneId } from '../config/product.manifest
  *
  * Lives outside React on purpose. See `StoreBridge` for how state reaches it.
  */
-const registry = new Map<ZoneId, THREE.MeshStandardMaterial>()
+const registry = new Map<ZoneId, THREE.MeshPhysicalMaterial>()
 
-export function buildRegistry(root: THREE.Object3D): Map<ZoneId, THREE.MeshStandardMaterial> {
+export function buildRegistry(root: THREE.Object3D): Map<ZoneId, THREE.MeshPhysicalMaterial> {
   registry.clear()
   const bound = new Set<ZoneId>()
 
@@ -27,17 +27,23 @@ export function buildRegistry(root: THREE.Object3D): Map<ZoneId, THREE.MeshStand
     const zone = ZONE_BY_MATERIAL.get(material.name)
     if (!zone) return
 
-    // Clone once per zone. `useGLTF` caches the parsed scene graph, so mutating
-    // the material in place would leak between zones and persist across
-    // remounts — the classic "my colours bleed into each other" bug.
-    let cloned = registry.get(zone.id)
-    if (!cloned) {
-      cloned = (material as THREE.MeshStandardMaterial).clone()
-      cloned.name = material.name
-      registry.set(zone.id, cloned)
+    // Upgrade once per zone to MeshPhysicalMaterial (clearcoat, velvet sheen,
+    // and brushed anisotropy). `useGLTF` caches the parsed scene graph, so
+    // creating a dedicated instance per zone prevents state from leaking across
+    // remounts.
+    let physical = registry.get(zone.id)
+    if (!physical) {
+      const source = material as THREE.MeshStandardMaterial
+      physical = new THREE.MeshPhysicalMaterial({
+        name: source.name,
+        color: source.color.clone(),
+        roughness: source.roughness,
+        metalness: source.metalness,
+      })
+      registry.set(zone.id, physical)
     }
 
-    mesh.material = cloned
+    mesh.material = physical
     mesh.castShadow = true
     mesh.receiveShadow = true
     bound.add(zone.id)
@@ -57,7 +63,7 @@ export function buildRegistry(root: THREE.Object3D): Map<ZoneId, THREE.MeshStand
   return registry
 }
 
-export function getMaterial(zone: ZoneId): THREE.MeshStandardMaterial | undefined {
+export function getMaterial(zone: ZoneId): THREE.MeshPhysicalMaterial | undefined {
   return registry.get(zone)
 }
 

@@ -78,7 +78,7 @@ export const PRODUCT = {
    * normalises the longest axis to 1.6 and centres the model on the origin, so
    * these are stable and the framing solver can be exact rather than a guess.
    */
-  halfExtents: [0.8, 0.7575, 0.2585] as [number, number, number],
+  halfExtents: [0.8, 0.7636, 0.3057] as [number, number, number],
   /**
    * Bounding-sphere radius, used to fit the shadow camera. Three's default
    * frustum is ±5, which spends most of the shadow map on empty space.

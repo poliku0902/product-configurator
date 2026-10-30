@@ -22,29 +22,34 @@ interface FormerSpec {
  */
 const RIGS: Record<EnvPreset, FormerSpec[]> = {
   studio: [
-    { form: 'rect', intensity: 3.0, color: '#ffffff', position: [0, 4.5, 0.6], scale: [6, 4, 1] },
-    { form: 'rect', intensity: 1.6, color: '#ffffff', position: [-4, 1.4, 1.6], scale: [3, 5, 1] },
-    { form: 'rect', intensity: 1.2, color: '#eef3ff', position: [4, 1.2, -1.2], scale: [3, 5, 1] },
-    { form: 'rect', intensity: 0.6, color: '#dce8ff', position: [0, -2.4, 0], scale: [6, 6, 1] },
-    { form: 'ring', intensity: 2.6, color: '#ffffff', position: [-2.2, 2.6, 2.6], scale: 2.0 },
+    { form: 'rect', intensity: 3.2, color: '#ffffff', position: [0, 4.5, 0.8], scale: [6, 4, 1] },
+    { form: 'rect', intensity: 2.1, color: '#ffffff', position: [-4.2, 1.5, 1.8], scale: [2.8, 5.2, 1] },
+    { form: 'rect', intensity: 1.6, color: '#eef3ff', position: [4.2, 1.4, -1.2], scale: [2.6, 5.2, 1] },
+    // High-contrast grazing strip to catch earcup bevels and C-yoke curvature
+    { form: 'rect', intensity: 4.2, color: '#ffffff', position: [2.8, 2.6, 2.9], scale: [0.55, 4.2, 1] },
+    { form: 'rect', intensity: 0.75, color: '#dce8ff', position: [0, -2.5, 0.4], scale: [6, 6, 1] },
+    { form: 'ring', intensity: 2.8, color: '#ffffff', position: [-2.2, 2.6, 2.6], scale: 2.0 },
   ],
   softbox: [
-    { form: 'rect', intensity: 2.7, color: '#fff6ec', position: [0, 4.2, 1.2], scale: [8, 6, 1] },
-    { form: 'rect', intensity: 1.5, color: '#ffffff', position: [3.6, 0.4, 2.4], scale: [5, 6, 1] },
-    { form: 'rect', intensity: 1.1, color: '#eef4ff', position: [-3.6, 0.6, -1.6], scale: [5, 6, 1] },
-    { form: 'rect', intensity: 0.8, color: '#ffffff', position: [0, -2.6, 1], scale: [7, 7, 1] },
+    { form: 'rect', intensity: 2.9, color: '#fff6ec', position: [0, 4.2, 1.2], scale: [8, 6, 1] },
+    { form: 'rect', intensity: 1.8, color: '#ffffff', position: [3.6, 0.6, 2.4], scale: [4.5, 6, 1] },
+    { form: 'rect', intensity: 1.3, color: '#eef4ff', position: [-3.6, 0.8, -1.6], scale: [4.5, 6, 1] },
+    { form: 'rect', intensity: 3.4, color: '#fffaf2', position: [-2.4, 2.8, 2.8], scale: [0.7, 4.5, 1] },
+    { form: 'rect', intensity: 0.9, color: '#ffffff', position: [0, -2.6, 1], scale: [7, 7, 1] },
   ],
   sunset: [
-    { form: 'rect', intensity: 4.6, color: '#ff9a3c', position: [-4.5, 0.7, 2.2], scale: [3, 2.4, 1] },
-    { form: 'rect', intensity: 1.7, color: '#ff6a2a', position: [3.8, 1.6, -2.4], scale: [4, 3, 1] },
-    { form: 'rect', intensity: 0.9, color: '#5a7fd6', position: [0, 3.6, -3], scale: [7, 5, 1] },
-    { form: 'rect', intensity: 0.45, color: '#4a3520', position: [0, -2, 0], scale: [7, 7, 1] },
+    { form: 'rect', intensity: 4.8, color: '#ff9a3c', position: [-4.5, 0.8, 2.2], scale: [3, 2.6, 1] },
+    { form: 'rect', intensity: 2.1, color: '#ff6a2a', position: [3.8, 1.6, -2.4], scale: [3.8, 3.2, 1] },
+    { form: 'rect', intensity: 4.2, color: '#ffd29d', position: [2.6, 2.4, 2.8], scale: [0.5, 3.8, 1] },
+    { form: 'rect', intensity: 1.1, color: '#5a7fd6', position: [0, 3.8, -3], scale: [7, 5, 1] },
+    { form: 'rect', intensity: 0.55, color: '#4a3520', position: [0, -2.2, 0], scale: [7, 7, 1] },
   ],
   rim: [
-    { form: 'rect', intensity: 0.32, color: '#ffffff', position: [0, 3, 0], scale: [6, 6, 1] },
-    { form: 'ring', intensity: 6.5, color: '#ffffff', position: [0, 1.2, -3.2], scale: 2.6 },
-    { form: 'rect', intensity: 2.3, color: '#9fc4ff', position: [-3.4, 0.4, -2.2], scale: [2.4, 4, 1] },
-    { form: 'rect', intensity: 2.3, color: '#ffc79f', position: [3.4, 0.4, -2.2], scale: [2.4, 4, 1] },
+    { form: 'rect', intensity: 0.42, color: '#ffffff', position: [0, 3.2, 0], scale: [6, 6, 1] },
+    { form: 'ring', intensity: 6.8, color: '#ffffff', position: [0, 1.2, -3.2], scale: 2.6 },
+    { form: 'rect', intensity: 2.6, color: '#9fc4ff', position: [-3.4, 0.5, -2.2], scale: [2.2, 4.2, 1] },
+    { form: 'rect', intensity: 2.6, color: '#ffc79f', position: [3.4, 0.5, -2.2], scale: [2.2, 4.2, 1] },
+    { form: 'rect', intensity: 3.6, color: '#ffffff', position: [2.4, 2.0, 2.6], scale: [0.4, 3.6, 1] },
   ],
 }
 
@@ -72,7 +77,7 @@ export function StudioEnvironment() {
   return (
     <>
       {/* The key remounts on preset change so the cubemap is re-baked once. */}
-      <Environment key={preset} resolution={256} frames={1} background={false}>
+      <Environment key={preset} resolution={512} frames={1} background={false}>
         {RIGS[preset].map((former, index) => (
           <Lightformer
             key={index}

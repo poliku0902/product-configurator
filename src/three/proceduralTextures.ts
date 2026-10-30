@@ -10,11 +10,11 @@ import type { ProceduralMapId } from '../config/finishes'
  * definitions stay purely numeric.
  *
  * Generation is synchronous — it has to be, because the source is a loop over
- * a 256² buffer, not a fetch. That removes the async texture-cache race
+ * a 512² buffer, not a fetch. That removes the async texture-cache race
  * (out-of-order swaps) entirely rather than working around it.
  */
 
-const SIZE = 256
+const SIZE = 512
 
 /** Deterministic PRNG so every build produces identical maps. */
 function mulberry32(seed: number) {
@@ -45,9 +45,9 @@ function valueNoise(cells: number, rng: () => number) {
     const y0 = Math.floor(y)
     const fx = x - x0
     const fy = y - y0
-    // Smoothstep the interpolants — linear interpolation leaves visible grid lines.
-    const sx = fx * fx * (3 - 2 * fx)
-    const sy = fy * fy * (3 - 2 * fy)
+    // Quintic smoothstep eliminates second-derivative ridges along cell boundaries.
+    const sx = fx * fx * fx * (fx * (fx * 6 - 15) + 10)
+    const sy = fy * fy * fy * (fy * (fy * 6 - 15) + 10)
     const top = at(x0, y0) + (at(x0 + 1, y0) - at(x0, y0)) * sx
     const bottom = at(x0, y0 + 1) + (at(x0 + 1, y0 + 1) - at(x0, y0 + 1)) * sx
     return top + (bottom - top) * sy
@@ -101,75 +101,119 @@ function grayscaleToRgb(values: Float32Array, size: number) {
   return data
 }
 
+function buildMatteNormal() {
+  const rng = mulberry32(0x3a77)
+  const microBead = fbm(36, 3, rng)
+  const height = new Float32Array(SIZE * SIZE)
+  for (let y = 0; y < SIZE; y++) {
+    for (let x = 0; x < SIZE; x++) {
+      height[y * SIZE + x] = microBead(x / SIZE, y / SIZE)
+    }
+  }
+  return heightToNormal(height, SIZE, 1.4)
+}
+
 function buildLeatherNormal() {
   const rng = mulberry32(0x5eed)
-  const grain = fbm(6, 5, rng)
-  const pores = fbm(22, 3, rng)
+  const warpX = fbm(5, 3, rng)
+  const warpY = fbm(5, 3, rng)
+  const grain = fbm(8, 5, rng)
+  const creases = fbm(14, 4, rng)
+  const pores = fbm(32, 3, rng)
   const height = new Float32Array(SIZE * SIZE)
   for (let y = 0; y < SIZE; y++) {
     for (let x = 0; x < SIZE; x++) {
       const u = x / SIZE
       const v = y / SIZE
-      // Large soft creases, sharpened — reads as pebbled hide rather than fog.
-      const creases = Math.pow(grain(u, v), 1.6)
-      height[y * SIZE + x] = creases * 0.8 + pores(u, v) * 0.2
+      // Domain-warped pebble cells + sharp valley creases + fine pores.
+      const wu = u + (warpX(u, v) - 0.5) * 0.08
+      const wv = v + (warpY(u, v) - 0.5) * 0.08
+      const pebble = Math.pow(grain(wu, wv), 1.45)
+      const valley = 1 - Math.abs(creases(wu, wv) * 2 - 1)
+      const shapedValley = Math.pow(valley, 2.2)
+      height[y * SIZE + x] = pebble * 0.62 + shapedValley * 0.22 + pores(u, v) * 0.16
     }
   }
-  return heightToNormal(height, SIZE, 3.2)
+  return heightToNormal(height, SIZE, 3.8)
 }
 
 function buildFabricNormal() {
   const rng = mulberry32(0xfa8c)
-  const fuzz = fbm(32, 3, rng)
-  const threads = 26
+  const fuzz = fbm(40, 3, rng)
+  const threads = 32
   const height = new Float32Array(SIZE * SIZE)
   for (let y = 0; y < SIZE; y++) {
     for (let x = 0; x < SIZE; x++) {
       const u = x / SIZE
       const v = y / SIZE
-      // Plain weave: warp and weft alternate over/under, offset by half a cell.
-      const warp = Math.sin(u * Math.PI * 2 * threads)
-      const weft = Math.sin(v * Math.PI * 2 * threads)
-      const overUnder = Math.sin((u + v) * Math.PI * 2 * threads)
-      const weave = (warp * weft) * 0.5 + Math.abs(overUnder) * 0.5
-      height[y * SIZE + x] = weave * 0.75 + fuzz(u, v) * 0.25
+      // Acoustic twill / basket weave with multi-filament yarn profile.
+      const warpPhase = u * Math.PI * 2 * threads
+      const weftPhase = v * Math.PI * 2 * threads
+      const warpCrown = Math.max(0, Math.cos(warpPhase))
+      const weftCrown = Math.max(0, Math.cos(weftPhase))
+      const crossover = Math.sin((u + v) * Math.PI * threads)
+      const weave =
+        (crossover >= 0 ? warpCrown * 0.7 + weftCrown * 0.3 : weftCrown * 0.7 + warpCrown * 0.3) *
+        (0.85 + 0.15 * Math.cos((u - v) * Math.PI * 2 * threads * 2))
+      height[y * SIZE + x] = weave * 0.78 + fuzz(u, v) * 0.22
     }
   }
-  return heightToNormal(height, SIZE, 1.9)
+  return heightToNormal(height, SIZE, 2.4)
+}
+
+function buildBrushedField() {
+  const rng = mulberry32(0xb2a5)
+  // Heavily stretched coordinates squash the noise along V, turning isotropic
+  // fBm into continuous directional CNC / brushed metal micro-streaks.
+  const coarse = fbm(4, 4, rng)
+  const fine = fbm(12, 4, rng)
+  const field = new Float32Array(SIZE * SIZE)
+  for (let y = 0; y < SIZE; y++) {
+    for (let x = 0; x < SIZE; x++) {
+      const u = x / SIZE
+      const v = y / SIZE
+      const s1 = coarse(u * 0.08, v * 2.5)
+      const s2 = fine(u * 0.12, v * 5.0)
+      field[y * SIZE + x] = s1 * 0.45 + s2 * 0.55
+    }
+  }
+  return field
 }
 
 function buildBrushedRoughness() {
-  const rng = mulberry32(0xb2a5)
-  // Sampling with a heavily stretched coordinate squashes the noise along U,
-  // which is what turns isotropic noise into directional brush streaks.
-  const streaks = fbm(4, 4, rng)
+  const field = buildBrushedField()
   const values = new Float32Array(SIZE * SIZE)
-  for (let y = 0; y < SIZE; y++) {
-    for (let x = 0; x < SIZE; x++) {
-      const fine = streaks((x / SIZE) * 1.5, (y / SIZE) * 0.06)
-      values[y * SIZE + x] = 0.62 + fine * 0.38
-    }
+  for (let i = 0; i < field.length; i++) {
+    values[i] = 0.54 + field[i] * 0.42
   }
   return grayscaleToRgb(values, SIZE)
 }
 
+function buildBrushedNormal() {
+  const field = buildBrushedField()
+  return heightToNormal(field, SIZE, 1.85)
+}
+
 const BUILDERS: Record<ProceduralMapId, () => Uint8Array> = {
+  matteNormal: buildMatteNormal,
   leatherNormal: buildLeatherNormal,
   fabricNormal: buildFabricNormal,
   brushedRoughness: buildBrushedRoughness,
+  brushedNormal: buildBrushedNormal,
 }
 
-const cache = new Map<ProceduralMapId, THREE.DataTexture>()
+const cache = new Map<string, THREE.DataTexture>()
 
 export function getProceduralMap(id: ProceduralMapId, repeat: number): THREE.DataTexture {
-  const cached = cache.get(id)
+  const key = `${id}:${repeat}`
+  const cached = cache.get(key)
   if (cached) return cached
 
   const texture = new THREE.DataTexture(BUILDERS[id](), SIZE, SIZE, THREE.RGBAFormat)
   texture.wrapS = THREE.RepeatWrapping
   texture.wrapT = THREE.RepeatWrapping
   texture.repeat.set(repeat, repeat)
-  texture.anisotropy = 4
+  texture.anisotropy = 8
   // DataTexture defaults to no mipmaps + NearestFilter, which aliases badly on
   // a curved surface at a distance. These maps are linear data — normal and
   // roughness — so colourSpace stays NoColorSpace on purpose.
@@ -178,6 +222,6 @@ export function getProceduralMap(id: ProceduralMapId, repeat: number): THREE.Dat
   texture.magFilter = THREE.LinearFilter
   texture.needsUpdate = true
 
-  cache.set(id, texture)
+  cache.set(key, texture)
   return texture
 }

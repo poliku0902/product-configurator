@@ -1,5 +1,5 @@
 {
-  "base": "https://product-configurator-joshuwa1.vercel.app",
+  "base": "http://localhost:4173",
   "checks": [
     {
       "name": "WebGL context created",
@@ -14,17 +14,17 @@
     {
       "name": "Scene drawn (measured bypassing the composer)",
       "pass": true,
-      "detail": "11 calls · 28,930 triangles"
+      "detail": "11 calls · 68,306 triangles"
     },
     {
       "name": "Framebuffer is not a flat fill",
       "pass": true,
-      "detail": "284 distinct colours · 5.0% lit"
+      "detail": "507 distinct colours · 5.0% lit"
     },
     {
       "name": "Background is a single flat colour (dark)",
       "pass": true,
-      "detail": "dominant 13,13,12 = 71.2% of frame"
+      "detail": "dominant 13,13,12 = 67.0% of frame"
     },
     {
       "name": "Render instrumentation is live",
@@ -39,12 +39,12 @@
     {
       "name": "Colour change reaches the screen",
       "pass": true,
-      "detail": "framebuffer c9302eeb → 46ce32cc"
+      "detail": "framebuffer f5c59a37 → 23475c09"
     },
     {
       "name": "Colour-only edit causes no shader recompile",
       "pass": true,
-      "detail": "material.version 1 → 1"
+      "detail": "material.version 4 → 4"
     },
     {
       "name": "ViewTabs did not re-render on a colour change",
@@ -59,32 +59,32 @@
     {
       "name": "Camera transition moves the camera",
       "pass": true,
-      "detail": "[2.31,1.09,3.06] → [4.12,0.08,0.11]"
+      "detail": "[2.37,1.12,3.14] → [4.15,0.08,0.11]"
     },
     {
       "name": "Hero framed at 1440×900",
       "pass": true,
-      "detail": "x[0.331,0.690] y[0.194,0.860]"
+      "detail": "x[0.333,0.687] y[0.199,0.853]"
     },
     {
       "name": "Front framed at 1440×900",
       "pass": true,
-      "detail": "x[0.244,0.756] y[0.118,0.882]"
+      "detail": "x[0.246,0.753] y[0.120,0.872]"
     },
     {
       "name": "Profile framed at 1440×900",
       "pass": true,
-      "detail": "x[0.423,0.585] y[0.173,0.887]"
+      "detail": "x[0.408,0.600] y[0.174,0.894]"
     },
     {
       "name": "Top framed at 1440×900",
       "pass": true,
-      "detail": "x[0.249,0.760] y[0.289,0.758]"
+      "detail": "x[0.267,0.738] y[0.282,0.762]"
     },
     {
       "name": "Hero framed at 390×844",
       "pass": true,
-      "detail": "x[0.154,0.867] y[0.329,0.697]"
+      "detail": "x[0.162,0.859] y[0.332,0.694]"
     },
     {
       "name": "Front framed at 390×844",
@@ -94,17 +94,17 @@
     {
       "name": "Profile framed at 390×844",
       "pass": true,
-      "detail": "x[0.231,0.790] y[0.174,0.886]"
+      "detail": "x[0.177,0.844] y[0.174,0.894]"
     },
     {
       "name": "Top framed at 390×844",
       "pass": true,
-      "detail": "x[0.149,0.854] y[0.425,0.610]"
+      "detail": "x[0.162,0.836] y[0.418,0.615]"
     },
     {
       "name": "Detail view is a genuine close-up",
       "pass": true,
-      "detail": "16.4% of frame covered"
+      "detail": "22.3% of frame covered"
     },
     {
       "name": "Page reaches a genuinely idle state",
@@ -134,7 +134,7 @@
     {
       "name": "Background is a single flat colour (light)",
       "pass": true,
-      "detail": "dominant 251,248,243 = 71.2% of frame"
+      "detail": "dominant 251,248,243 = 67.9% of frame"
     },
     {
       "name": "No uncaught page errors",
@@ -149,52 +149,52 @@
     {
       "name": "Still rendering after the full pass",
       "pass": true,
-      "detail": "11 calls · 28,930 triangles"
+      "detail": "11 calls · 68,306 triangles"
     }
   ],
   "frames": {
     "first": {
       "drawCalls": 11,
-      "triangles": 28930,
-      "distinctColors": 284,
-      "litPixelRatio": 0.0504,
+      "triangles": 68306,
+      "distinctColors": 507,
+      "litPixelRatio": 0.0501,
       "bounds": {
-        "minX": 0.3299,
-        "minY": 0.1944,
-        "maxX": 0.6896,
-        "maxY": 0.86
+        "minX": 0.3326,
+        "minY": 0.1989,
+        "maxX": 0.6868,
+        "maxY": 0.8522
       },
-      "pixelHash": "db614000",
+      "pixelHash": "174e2e3e",
       "width": 1440,
       "height": 900
     },
     "afterColorChange": {
       "drawCalls": 11,
-      "triangles": 28930,
-      "distinctColors": 276,
-      "litPixelRatio": 0.0504,
+      "triangles": 68306,
+      "distinctColors": 489,
+      "litPixelRatio": 0.0501,
       "bounds": {
-        "minX": 0.3299,
-        "minY": 0.1944,
-        "maxX": 0.6896,
-        "maxY": 0.86
+        "minX": 0.3326,
+        "minY": 0.1989,
+        "maxX": 0.6868,
+        "maxY": 0.8522
       },
-      "pixelHash": "46ce32cc",
+      "pixelHash": "23475c09",
       "width": 1440,
       "height": 900
     },
     "final": {
       "drawCalls": 11,
-      "triangles": 28930,
-      "distinctColors": 292,
-      "litPixelRatio": 0.0452,
+      "triangles": 68306,
+      "distinctColors": 516,
+      "litPixelRatio": 0.0546,
       "bounds": {
-        "minX": 0.1538,
-        "minY": 0.3294,
-        "maxX": 0.8667,
-        "maxY": 0.6967
+        "minX": 0.1615,
+        "minY": 0.3318,
+        "maxX": 0.859,
+        "maxY": 0.6943
       },
-      "pixelHash": "b4d7bb35",
+      "pixelHash": "7623c5a2",
       "width": 390,
       "height": 844
     }
@@ -202,13 +202,13 @@
   "background": {
     "dark": {
       "dominant": "13,13,12",
-      "share": 0.7119567901234568,
-      "distinct": 8921
+      "share": 0.6704853395061728,
+      "distinct": 14359
     },
     "light": {
       "dominant": "251,248,243",
-      "share": 0.7121689814814814,
-      "distinct": 9481
+      "share": 0.6792916666666666,
+      "distinct": 17476
     }
   },
   "framedViews": [
@@ -217,10 +217,10 @@
       "viewport": "1440x900",
       "inside": true,
       "bounds": {
-        "minX": 0.3306,
-        "minY": 0.1944,
-        "maxX": 0.6896,
-        "maxY": 0.86
+        "minX": 0.3326,
+        "minY": 0.1989,
+        "maxX": 0.6868,
+        "maxY": 0.8533
       }
     },
     {
@@ -228,10 +228,10 @@
       "viewport": "1440x900",
       "inside": true,
       "bounds": {
-        "minX": 0.2437,
-        "minY": 0.1178,
-        "maxX": 0.7556,
-        "maxY": 0.8822
+        "minX": 0.2465,
+        "minY": 0.12,
+        "maxX": 0.7528,
+        "maxY": 0.8722
       }
     },
     {
@@ -239,10 +239,10 @@
       "viewport": "1440x900",
       "inside": true,
       "bounds": {
-        "minX": 0.4229,
-        "minY": 0.1733,
-        "maxX": 0.5847,
-        "maxY": 0.8867
+        "minX": 0.4076,
+        "minY": 0.1744,
+        "maxX": 0.6,
+        "maxY": 0.8944
       }
     },
     {
@@ -250,10 +250,10 @@
       "viewport": "1440x900",
       "inside": true,
       "bounds": {
-        "minX": 0.2486,
-        "minY": 0.2889,
-        "maxX": 0.7597,
-        "maxY": 0.7578
+        "minX": 0.2674,
+        "minY": 0.2822,
+        "maxX": 0.7375,
+        "maxY": 0.7622
       }
     },
     {
@@ -261,10 +261,10 @@
       "viewport": "390x844",
       "inside": true,
       "bounds": {
-        "minX": 0.1538,
-        "minY": 0.3294,
-        "maxX": 0.8667,
-        "maxY": 0.6967
+        "minX": 0.1615,
+        "minY": 0.3318,
+        "maxX": 0.859,
+        "maxY": 0.6943
       }
     },
     {
@@ -283,10 +283,10 @@
       "viewport": "390x844",
       "inside": true,
       "bounds": {
-        "minX": 0.2308,
+        "minX": 0.1769,
         "minY": 0.1742,
-        "maxX": 0.7897,
-        "maxY": 0.8863
+        "maxX": 0.8436,
+        "maxY": 0.8945
       }
     },
     {
@@ -294,10 +294,10 @@
       "viewport": "390x844",
       "inside": true,
       "bounds": {
-        "minX": 0.1487,
-        "minY": 0.4254,
-        "maxX": 0.8538,
-        "maxY": 0.6102
+        "minX": 0.1615,
+        "minY": 0.4182,
+        "maxX": 0.8359,
+        "maxY": 0.6149
       }
     }
   ],

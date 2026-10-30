@@ -27,11 +27,11 @@ export function EffectStack() {
   return (
     <EffectComposer multisampling={0}>
       <Bloom
-        intensity={0.5}
-        luminanceThreshold={0.82}
-        luminanceSmoothing={0.22}
+        intensity={0.38}
+        luminanceThreshold={0.88}
+        luminanceSmoothing={0.2}
         mipmapBlur
-        radius={0.72}
+        radius={0.58}
       />
       <Vignette offset={0.26} darkness={theme === 'dark' ? 0.62 : 0.3} />
       <Noise premultiply opacity={theme === 'dark' ? 0.05 : 0.032} />
