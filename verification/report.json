@@ -19,12 +19,12 @@
     {
       "name": "Framebuffer is not a flat fill",
       "pass": true,
-      "detail": "507 distinct colours · 5.0% lit"
+      "detail": "508 distinct colours · 5.0% lit"
     },
     {
       "name": "Background is a single flat colour (dark)",
       "pass": true,
-      "detail": "dominant 13,13,12 = 67.0% of frame"
+      "detail": "dominant 11,11,10 = 66.9% of frame"
     },
     {
       "name": "Render instrumentation is live",
@@ -59,12 +59,12 @@
     {
       "name": "Camera transition moves the camera",
       "pass": true,
-      "detail": "[2.37,1.12,3.14] → [4.15,0.08,0.11]"
+      "detail": "[2.37,1.12,3.14] → [4.15,0.08,0.10]"
     },
     {
       "name": "Hero framed at 1440×900",
       "pass": true,
-      "detail": "x[0.333,0.687] y[0.199,0.853]"
+      "detail": "x[0.333,0.687] y[0.199,0.852]"
     },
     {
       "name": "Front framed at 1440×900",
@@ -79,7 +79,7 @@
     {
       "name": "Top framed at 1440×900",
       "pass": true,
-      "detail": "x[0.267,0.738] y[0.282,0.762]"
+      "detail": "x[0.267,0.738] y[0.282,0.763]"
     },
     {
       "name": "Hero framed at 390×844",
@@ -94,7 +94,7 @@
     {
       "name": "Profile framed at 390×844",
       "pass": true,
-      "detail": "x[0.177,0.844] y[0.174,0.894]"
+      "detail": "x[0.179,0.844] y[0.174,0.894]"
     },
     {
       "name": "Top framed at 390×844",
@@ -134,7 +134,7 @@
     {
       "name": "Background is a single flat colour (light)",
       "pass": true,
-      "detail": "dominant 251,248,243 = 67.9% of frame"
+      "detail": "dominant 245,243,238 = 72.5% of frame"
     },
     {
       "name": "No uncaught page errors",
@@ -156,7 +156,7 @@
     "first": {
       "drawCalls": 11,
       "triangles": 68306,
-      "distinctColors": 507,
+      "distinctColors": 508,
       "litPixelRatio": 0.0501,
       "bounds": {
         "minX": 0.3326,
@@ -164,7 +164,7 @@
         "maxX": 0.6868,
         "maxY": 0.8522
       },
-      "pixelHash": "174e2e3e",
+      "pixelHash": "1c733de6",
       "width": 1440,
       "height": 900
     },
@@ -201,14 +201,14 @@
   },
   "background": {
     "dark": {
-      "dominant": "13,13,12",
-      "share": 0.6704853395061728,
-      "distinct": 14359
+      "dominant": "11,11,10",
+      "share": 0.6694398148148148,
+      "distinct": 13820
     },
     "light": {
-      "dominant": "251,248,243",
-      "share": 0.6792916666666666,
-      "distinct": 17476
+      "dominant": "245,243,238",
+      "share": 0.7246604938271605,
+      "distinct": 17488
     }
   },
   "framedViews": [
@@ -220,7 +220,7 @@
         "minX": 0.3326,
         "minY": 0.1989,
         "maxX": 0.6868,
-        "maxY": 0.8533
+        "maxY": 0.8522
       }
     },
     {
@@ -253,7 +253,7 @@
         "minX": 0.2674,
         "minY": 0.2822,
         "maxX": 0.7375,
-        "maxY": 0.7622
+        "maxY": 0.7633
       }
     },
     {
@@ -283,7 +283,7 @@
       "viewport": "390x844",
       "inside": true,
       "bounds": {
-        "minX": 0.1769,
+        "minX": 0.1795,
         "minY": 0.1742,
         "maxX": 0.8436,
         "maxY": 0.8945

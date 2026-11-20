@@ -123,7 +123,7 @@ depend on the GPU.
 | | |
 | --- | --- |
 | Draw calls per frame | 11 |
-| Triangles per frame | 28,930 (14,464 model + shadow pass) |
+| Triangles per frame | 68,306 (model + shadow pass) |
 | Textures | 35 |
 | Geometries | 23 |
 | Shader programs | 17 |
@@ -134,9 +134,9 @@ Bundle sizes:
 
 | Chunk | Raw | Gzip |
 | --- | --- | --- |
-| `index.js` (shell, UI, state) | 230 KB | 72 KB |
-| `CanvasStage.js` (three, R3F, postprocessing) | 1,258 KB | 373 KB |
-| `index.css` | 28 KB | 5.8 KB |
+| `index.js` (shell, UI, state) | 241 KB | 74.5 KB |
+| `CanvasStage.js` (three, R3F, postprocessing) | 1,259 KB | 373 KB |
+| `index.css` | 38 KB | 7.2 KB |
 | `aura-one.glb` | 368 KB | 129 KB |
 
 The canvas is behind a `React.lazy` boundary, so about a megabyte of graphics code stays off the
@@ -156,8 +156,23 @@ Other things that mattered:
 - Adaptive quality samples frame times only while frames are arriving back to back. drei's
   `<PerformanceMonitor>` assumes a continuously rendering scene, so in demand mode an idle gap
   reads as a terrible frame time and trips a downgrade immediately.
-- Bloom is thresholded at 0.82 instead of global, so it catches the accent ring and specular
-  hits rather than everything.
+- Bloom is thresholded at 0.90 instead of global, and toned down in light mode so it catches
+  specular hits and the accent ring without washing out the studio backdrop.
+
+## Interface
+
+The shell stays out of the product's way:
+
+- **Monochrome-first studio chrome** (`Instrument Sans`, `Inter`, and `JetBrains Mono`) over warm
+  obsidian dark (`#0b0b0a`) and gallery paper light (`#f5f3ee`) backdrops, reserving the citrus
+  accent for focus rings, active indicators, and the key-light beacon.
+- **Two-mode floating panel (`Materials` / `Lighting`)** on desktop that hugs its content without
+  clipping controls, with live per-zone colour dots, material swatch previews, custom hairline
+  range sliders, a hemisphere key-light dial, and a collapsible configured price breakdown.
+- **Bottom-centred camera presets** on desktop (keeping the upper stage clear), an expandable
+  **Specs** summary sheet with keyboard shortcut reference, and a top-left **Telemetry** readout.
+- **Responsive mobile & tablet dock** with a non-clipping peek bar (live 5-zone palette strip,
+  animated price, and quick actions) that expands to half or full height via drag or tap.
 
 ## Tests
 
