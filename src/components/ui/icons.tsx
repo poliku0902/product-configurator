@@ -1,20 +1,43 @@
 import type { SVGProps } from 'react'
 
 const base = {
-  width: 16,
-  height: 16,
+  width: 15,
+  height: 15,
   viewBox: '0 0 24 24',
   fill: 'none',
   stroke: 'currentColor',
-  strokeWidth: 1.7,
+  strokeWidth: 1.65,
   strokeLinecap: 'round' as const,
   strokeLinejoin: 'round' as const,
   'aria-hidden': true,
 }
 
+export function IconAuraMark(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      width={18}
+      height={18}
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      {...props}
+    >
+      <path
+        d="M5.5 14V11.8C5.5 7.934 8.41 5 12 5C15.59 5 18.5 7.934 18.5 11.8V14"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        strokeLinecap="round"
+      />
+      <rect x="3.5" y="13" width="3.5" height="6.5" rx="1.75" fill="currentColor" />
+      <rect x="17" y="13" width="3.5" height="6.5" rx="1.75" fill="currentColor" />
+      <circle cx="18.75" cy="16.25" r="1" fill="var(--color-accent)" />
+    </svg>
+  )
+}
+
 export function IconCheck(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg {...base} {...props}>
+    <svg {...base} strokeWidth={2.1} {...props}>
       <path d="M20 6 9 17l-5-5" />
     </svg>
   )
@@ -58,9 +81,9 @@ export function IconRedo(props: SVGProps<SVGSVGElement>) {
 export function IconGauge(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...base} {...props}>
-      <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
-      <path d="M13.4 10.6 19 5" />
-      <path d="M20.5 17a10 10 0 1 0-17 0" />
+      <path d="M12 15a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" />
+      <path d="M13.6 10.4 18.5 5.5" />
+      <path d="M20.2 17a9.5 9.5 0 1 0-16.4 0" />
     </svg>
   )
 }
@@ -68,7 +91,7 @@ export function IconGauge(props: SVGProps<SVGSVGElement>) {
 export function IconShare(props: SVGProps<SVGSVGElement>) {
   return (
     <svg {...base} {...props}>
-      <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7" />
+      <path d="M4 12v6.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V12" />
       <path d="M12 15V3M8 7l4-4 4 4" />
     </svg>
   )
@@ -83,3 +106,18 @@ export function IconReset(props: SVGProps<SVGSVGElement>) {
   )
 }
 
+export function IconChevron(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} {...props}>
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  )
+}
+
+export function IconSpecs(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M4 7h16M4 12h10M4 17h13" />
+    </svg>
+  )
+}

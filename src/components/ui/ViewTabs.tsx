@@ -5,8 +5,8 @@ import { useConfiguratorStore } from '../../store/useConfiguratorStore'
 /**
  * Camera view presets.
  *
- * Sits top-centre on every breakpoint — on desktop the right side is occupied
- * by the control panel, and on mobile the bottom by the sheet.
+ * Sits cleanly at bottom-centre of the 3D stage on desktop (freeing the upper
+ * gallery space), and top-centre on mobile/tablet where the bottom sheet lives.
  */
 export function ViewTabs() {
   countRender('ViewTabs')
@@ -14,14 +14,14 @@ export function ViewTabs() {
   const setView = useConfiguratorStore((state) => state.setView)
 
   return (
-    // Centred within the space *left of* the control panel once the panel
-    // appears at lg. Centring across the full width would slide the tabs under
-    // the panel at 1024px and make the right-hand chips unclickable.
-    <div className="pointer-events-none absolute inset-x-0 top-[68px] z-20 flex justify-center px-4 sm:top-[76px] lg:pr-[392px]">
+    <nav
+      aria-label="Camera presets"
+      className="pointer-events-none absolute inset-x-0 top-[62px] z-20 flex justify-center px-4 sm:top-[68px] lg:top-auto lg:bottom-6 lg:pr-[380px]"
+    >
       <div
         role="radiogroup"
         aria-label="Camera view"
-        className="pointer-events-auto flex max-w-full gap-1 overflow-x-auto rounded-full border border-line bg-surface/80 p-1 backdrop-blur-xl"
+        className="no-scrollbar pointer-events-auto flex max-w-full items-center gap-0.5 overflow-x-auto rounded-full border border-line bg-surface/85 p-1 [box-shadow:var(--shadow-pill)] backdrop-blur-2xl supports-[backdrop-filter]:bg-surface/75"
       >
         {VIEWS.map((candidate, index) => {
           const active = candidate.id === view
@@ -33,21 +33,26 @@ export function ViewTabs() {
               aria-checked={active}
               onClick={() => setView(candidate.id)}
               className={[
-                'shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-[12px] font-medium whitespace-nowrap transition-colors',
-                active ? 'bg-accent text-on-accent' : 'text-ink-muted hover:text-ink',
+                'group flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-medium whitespace-nowrap transition-all duration-150',
+                active
+                  ? 'bg-ink text-bg shadow-xs'
+                  : 'text-ink-muted hover:bg-surface-2/70 hover:text-ink',
               ].join(' ')}
             >
-              {candidate.label}
-              {/* The number is the keyboard shortcut hint — pointless on a
-                  touch device, and at 390px it's the difference between the
-                  strip fitting and overflowing. */}
-              <span className="ml-1.5 hidden font-mono text-[9px] opacity-50 sm:inline">
+              <span>{candidate.label}</span>
+              <span
+                aria-hidden="true"
+                className={[
+                  'hidden font-mono text-[9.5px] tabular-nums transition-opacity sm:inline',
+                  active ? 'opacity-55' : 'opacity-40 group-hover:opacity-70',
+                ].join(' ')}
+              >
                 {index + 1}
               </span>
             </button>
           )
         })}
       </div>
-    </div>
+    </nav>
   )
 }

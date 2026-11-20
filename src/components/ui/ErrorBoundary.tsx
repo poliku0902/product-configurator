@@ -31,26 +31,26 @@ export class ErrorBoundary extends Component<Props, State> {
 
     return (
       <div className="grid h-full w-full place-items-center bg-bg p-6">
-        <div className="max-w-[480px] rounded-[18px] border border-line bg-surface p-6">
-          <p className="font-mono text-[10px] tracking-[0.16em] text-ink-faint uppercase">
+        <div className="max-w-[440px] rounded-[20px] border border-line bg-surface p-6">
+          <p className="font-mono text-[10px] font-medium tracking-[0.16em] text-ink-faint uppercase">
             Render error
           </p>
-          <h1 className="mt-2 font-display text-[21px] leading-tight font-medium text-ink">
+          <h1 className="mt-2 font-display text-[20px] leading-tight font-semibold tracking-[-0.02em] text-ink">
             The configurator failed to start
           </h1>
-          <p className="mt-3 text-[13px] leading-relaxed text-ink-muted">
-            Something threw while rendering. The error is below — the full stack is in the browser
-            console.
+          <p className="mt-2.5 text-[13px] leading-relaxed text-ink-muted">
+            Something threw while rendering. The error message is below — the full trace is in the
+            browser console.
           </p>
-          <pre className="mt-4 overflow-x-auto rounded-lg border border-line bg-surface-2 p-3 font-mono text-[11px] text-ink-muted">
+          <pre className="mt-4 overflow-x-auto rounded-xl border border-line bg-surface-2 p-3 font-mono text-[11px] text-ink-muted">
             {error.message}
           </pre>
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="mt-4 cursor-pointer rounded-full bg-accent px-4 py-2 text-[12px] font-medium text-on-accent"
+            className="mt-5 cursor-pointer rounded-full bg-ink px-4 py-2 text-[12px] font-medium text-bg transition-opacity hover:opacity-90"
           >
-            Reload
+            Reload studio
           </button>
         </div>
       </div>

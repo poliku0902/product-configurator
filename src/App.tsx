@@ -37,9 +37,11 @@ export default function App() {
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-bg">
-      <Suspense fallback={null}>
-        <CanvasStage />
-      </Suspense>
+      <main aria-label="3D product preview" className="h-full w-full">
+        <Suspense fallback={null}>
+          <CanvasStage />
+        </Suspense>
+      </main>
       <LoadingOverlay />
 
       <TopBar />
