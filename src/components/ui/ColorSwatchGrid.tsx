@@ -22,7 +22,7 @@ export function ColorSwatchGrid({ zone }: { zone: ZoneDef }) {
       <div
         role="radiogroup"
         aria-label={`${zone.label} colour`}
-        className="grid grid-cols-5 gap-2"
+        className="grid grid-cols-5 justify-items-center gap-x-2 gap-y-2.5"
       >
         {PALETTE.map((swatch) => {
           const active = color.toLowerCase() === swatch.hex.toLowerCase()
@@ -36,35 +36,43 @@ export function ColorSwatchGrid({ zone }: { zone: ZoneDef }) {
               title={swatch.label}
               onClick={() => setZoneColor(zone.id, swatch.hex)}
               className={[
-                'grid aspect-square cursor-pointer place-items-center rounded-full border',
-                'transition-transform duration-150',
+                'grid h-[38px] w-[38px] cursor-pointer place-items-center rounded-full border',
+                'transition-all duration-150 ease-out active:scale-[0.95]',
                 active
-                  ? 'border-transparent ring-2 ring-accent ring-offset-2 ring-offset-surface'
-                  : 'border-line-strong/50 hover:scale-[1.09]',
+                  ? 'border-transparent ring-2 ring-ink ring-offset-2 ring-offset-surface'
+                  : 'border-ink/15 hover:scale-[1.08]',
               ].join(' ')}
               style={{ backgroundColor: swatch.hex }}
             >
               {active ? (
-                <IconCheck className="h-4 w-4" style={{ color: contrastOn(swatch.hex) }} />
+                <IconCheck className="h-3.5 w-3.5" style={{ color: contrastOn(swatch.hex) }} />
               ) : null}
             </button>
           )
         })}
       </div>
 
-      <div className="mt-3 flex items-center justify-between gap-3">
-        <span className="text-[12px] text-ink-muted">
-          {named ? named.label : 'Custom'}
-          <span className="mx-1.5 text-ink-faint">·</span>
-          <span className="font-mono text-[11px] text-ink-faint">{color.toUpperCase()}</span>
-        </span>
-        <label className="relative grid h-7 w-9 cursor-pointer place-items-center overflow-hidden rounded-md border border-line">
+      <div className="mt-3.5 flex items-center justify-between gap-3 rounded-xl border border-line/80 bg-surface-2/55 px-3 py-2">
+        <div className="flex min-w-0 items-baseline gap-2">
+          <span className="truncate text-[12px] font-medium text-ink">
+            {named ? named.label : 'Custom'}
+          </span>
+          <span className="font-mono text-[10.5px] text-ink-faint tabular-nums">
+            {color.toUpperCase()}
+          </span>
+        </div>
+
+        <label className="relative flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-line bg-surface px-2 py-1 text-[11px] font-medium text-ink-muted transition-colors hover:border-line-strong hover:text-ink focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent">
           <span className="sr-only">Custom colour for {zone.label}</span>
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{ backgroundColor: color }}
+            className="h-3.5 w-3.5 rounded-full"
+            style={{
+              backgroundColor: color,
+              boxShadow: 'inset 0 0 0 1px rgba(128,128,128,0.32)',
+            }}
           />
+          <span aria-hidden="true">Pick</span>
           <input
             type="color"
             value={color}

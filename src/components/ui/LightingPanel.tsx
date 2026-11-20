@@ -1,7 +1,8 @@
 import { ENV_PRESETS, LIGHTING_LIMITS } from '../../store/types'
 import { useConfiguratorStore } from '../../store/useConfiguratorStore'
+import { IconCheck } from './icons'
 import { LightDirectionDial } from './LightDirectionDial'
-import { Chip, SectionLabel } from './primitives'
+import { SectionLabel } from './primitives'
 
 export function LightingPanel() {
   const preset = useConfiguratorStore((state) => state.lighting.preset)
@@ -11,25 +12,41 @@ export function LightingPanel() {
   const setLighting = useConfiguratorStore((state) => state.setLighting)
 
   return (
-    <div className="space-y-3">
-      <SectionLabel>Environment</SectionLabel>
-      <div role="radiogroup" aria-label="Lighting environment" className="flex flex-wrap gap-1.5">
-        {ENV_PRESETS.map((option) => (
-          <Chip
-            key={option.id}
-            role="radio"
-            aria-checked={preset === option.id}
-            active={preset === option.id}
-            title={option.hint}
-            onClick={() => setLighting({ preset: option.id })}
-          >
-            {option.label}
-          </Chip>
-        ))}
+    <div className="space-y-4">
+      <div className="space-y-2.5">
+        <SectionLabel>Environment rig</SectionLabel>
+        <div role="radiogroup" aria-label="Lighting environment" className="grid grid-cols-2 gap-2">
+          {ENV_PRESETS.map((option) => {
+            const active = preset === option.id
+            return (
+              <button
+                key={option.id}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => setLighting({ preset: option.id })}
+                className={[
+                  'cursor-pointer rounded-xl border px-3 py-2.5 text-left transition-all duration-150',
+                  active
+                    ? 'border-ink bg-surface-2/95 text-ink'
+                    : 'border-line bg-transparent text-ink-muted hover:border-line-strong hover:bg-surface-2/45 hover:text-ink',
+                ].join(' ')}
+              >
+                <span className="flex items-center justify-between gap-2">
+                  <span className="text-[12px] font-medium text-ink">{option.label}</span>
+                  {active ? <IconCheck className="h-3 w-3 shrink-0 text-accent" /> : null}
+                </span>
+                <span className="mt-0.5 block truncate text-[10.5px] leading-tight text-ink-faint">
+                  {option.hint}
+                </span>
+              </button>
+            )
+          })}
+        </div>
       </div>
 
       <label className="block space-y-1.5">
-        <SectionLabel hint={`${intensity.toFixed(2)}×`}>Environment intensity</SectionLabel>
+        <SectionLabel hint={`${intensity.toFixed(2)}×`}>Exposure intensity</SectionLabel>
         <input
           type="range"
           min={LIGHTING_LIMITS.intensity.min}
@@ -37,18 +54,16 @@ export function LightingPanel() {
           step={LIGHTING_LIMITS.intensity.step}
           value={intensity}
           onChange={(event) => setLighting({ intensity: Number(event.target.value) })}
-          className="w-full accent-[var(--color-accent)]"
+          className="aura-range"
         />
       </label>
 
-      <div className="pt-1">
-        <LightDirectionDial />
-      </div>
+      <LightDirectionDial />
 
-      <div className="space-y-2 pt-1">
+      <div className="space-y-2">
         <SectionLabel hint={`${Math.round(accentStrength * 100)}%`}>Accent rim</SectionLabel>
-        <div className="flex items-center gap-3">
-          <label className="relative grid h-8 w-10 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-md border border-line">
+        <div className="flex items-center gap-3 rounded-xl border border-line/80 bg-surface-2/45 px-3 py-2">
+          <label className="relative grid h-7 w-7 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-full border border-line-strong/80 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent">
             <span className="sr-only">Accent rim colour</span>
             <span
               aria-hidden="true"
@@ -70,7 +85,7 @@ export function LightingPanel() {
             value={accentStrength}
             aria-label="Accent rim strength"
             onChange={(event) => setLighting({ accentStrength: Number(event.target.value) })}
-            className="min-w-0 flex-1 accent-[var(--color-accent)]"
+            className="aura-range min-w-0 flex-1"
           />
         </div>
       </div>

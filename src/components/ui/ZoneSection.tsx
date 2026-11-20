@@ -9,17 +9,19 @@ import { SectionLabel } from './primitives'
  */
 export function ZoneSection({ zone }: { zone: ZoneDef }) {
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <div className="flex items-baseline justify-between gap-3">
-        <h3 className="font-display text-[15px] leading-none font-medium text-ink">{zone.label}</h3>
-        <span className="text-[11px] text-ink-faint">{zone.note}</span>
+        <h2 className="font-display text-[15px] leading-none font-semibold tracking-[-0.015em] text-ink">
+          {zone.label}
+        </h2>
+        <span className="text-[11.5px] text-ink-faint">{zone.note}</span>
       </div>
 
       <ColorSwatchGrid zone={zone} />
 
       {zone.kind === 'color+finish' ? (
-        <div className="space-y-2 pt-1">
-          <SectionLabel>Finish</SectionLabel>
+        <div className="space-y-2.5 pt-0.5">
+          <SectionLabel>Surface finish</SectionLabel>
           <FinishPicker zone={zone} />
         </div>
       ) : null}

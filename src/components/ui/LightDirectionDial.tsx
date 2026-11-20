@@ -9,12 +9,8 @@ const { min: MIN_ELEVATION, max: MAX_ELEVATION } = LIGHTING_LIMITS.elevation
  * Drag-to-aim key light.
  *
  * The dial is a plan view of the hemisphere above the product: angle around the
- * centre is azimuth, distance from the centre is how high the light sits. Two
- * abstract sliders would be easier to build and much harder to *use* — this is
- * the most screenshot-able control in the app.
- *
- * The range inputs below are not a fallback for the dial so much as the dial's
- * keyboard-accessible twin. A pointer-only control would fail a11y outright.
+ * centre is azimuth, distance from the centre is how high the light sits.
+ * The range inputs beside it are the dial's keyboard-accessible twin.
  */
 export function LightDirectionDial() {
   const azimuth = useConfiguratorStore((state) => state.lighting.azimuth)
@@ -67,36 +63,42 @@ export function LightDirectionDial() {
 
   const radius = (MAX_ELEVATION - elevation) / (MAX_ELEVATION - MIN_ELEVATION)
   const radians = (azimuth * Math.PI) / 180
-  const dotX = 50 + Math.sin(radians) * radius * 50
-  const dotY = 50 - Math.cos(radians) * radius * 50
+  const dotX = 50 + Math.sin(radians) * radius * 46
+  const dotY = 50 - Math.cos(radians) * radius * 46
 
   return (
-    <div className="space-y-2">
-      <SectionLabel hint={`${Math.round(azimuth)}° · ${Math.round(elevation)}°`}>Key light</SectionLabel>
+    <div className="space-y-2.5">
+      <SectionLabel hint={`${Math.round(azimuth)}° · ${Math.round(elevation)}°`}>
+        Key light
+      </SectionLabel>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3.5 rounded-xl border border-line/80 bg-surface-2/45 p-3">
         <div
           ref={dialRef}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
-          className="relative aspect-square w-[104px] shrink-0 cursor-grab touch-none rounded-full border border-line bg-surface-2 active:cursor-grabbing"
+          aria-hidden="true"
+          className="relative aspect-square w-[108px] shrink-0 cursor-grab touch-none overflow-hidden rounded-full border border-line-strong/80 bg-surface active:cursor-grabbing"
+          style={{
+            backgroundImage: `radial-gradient(circle at ${dotX}% ${dotY}%, color-mix(in srgb, ${accent} 20%, transparent), transparent 62%)`,
+          }}
         >
-          {/* Hemisphere guides — the outermost ring is the horizon. */}
-          <span className="absolute inset-[16%] rounded-full border border-line/70" aria-hidden="true" />
-          <span className="absolute inset-[42%] rounded-full border border-line/50" aria-hidden="true" />
+          {/* Hemisphere guides — outer rim is low elevation, centre is zenith. */}
+          <span className="absolute inset-[18%] rounded-full border border-line/80" />
+          <span className="absolute inset-[42%] rounded-full border border-line/60" />
+          <span className="absolute top-1/2 left-1/2 h-px w-[86%] -translate-x-1/2 -translate-y-1/2 bg-line/65" />
+          <span className="absolute top-1/2 left-1/2 h-[86%] w-px -translate-x-1/2 -translate-y-1/2 bg-line/65" />
+
+          {/* Cardinal reference ticks */}
+          <span className="absolute top-1.5 left-1/2 h-1 w-px -translate-x-1/2 bg-line-strong" />
+          <span className="absolute bottom-1.5 left-1/2 h-1 w-px -translate-x-1/2 bg-line-strong" />
+          <span className="absolute top-1/2 left-1.5 h-px w-1 -translate-y-1/2 bg-line-strong" />
+          <span className="absolute top-1/2 right-1.5 h-px w-1 -translate-y-1/2 bg-line-strong" />
+
           <span
-            className="absolute top-1/2 left-1/2 h-px w-[84%] -translate-x-1/2 -translate-y-1/2 bg-line/60"
-            aria-hidden="true"
-          />
-          <span
-            className="absolute top-1/2 left-1/2 h-[84%] w-px -translate-x-1/2 -translate-y-1/2 bg-line/60"
-            aria-hidden="true"
-          />
-          <span
-            aria-hidden="true"
-            className="absolute h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-surface transition-[left,top] duration-75"
+            className="absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-surface transition-[left,top] duration-75"
             style={{
               left: `${dotX}%`,
               top: `${dotY}%`,
@@ -106,34 +108,44 @@ export function LightDirectionDial() {
           />
         </div>
 
-        <div className="min-w-0 flex-1 space-y-2">
-          <label className="block">
-            <span className="sr-only">Key light azimuth in degrees</span>
+        <div className="min-w-0 flex-1 space-y-2.5">
+          <label className="block space-y-1">
+            <span className="flex items-baseline justify-between text-[11px]">
+              <span className="text-ink-muted">Azimuth</span>
+              <span className="font-mono text-[10.5px] text-ink-faint tabular-nums">
+                {Math.round(azimuth)}°
+              </span>
+            </span>
             <input
               type="range"
               min={LIGHTING_LIMITS.azimuth.min}
               max={LIGHTING_LIMITS.azimuth.max}
               step={LIGHTING_LIMITS.azimuth.step}
               value={Math.round(azimuth)}
+              aria-label="Key light azimuth in degrees"
               onChange={(event) => setLighting({ azimuth: Number(event.target.value) })}
-              className="w-full accent-[var(--color-accent)]"
+              className="aura-range"
             />
           </label>
-          <label className="block">
-            <span className="sr-only">Key light elevation in degrees</span>
+
+          <label className="block space-y-1">
+            <span className="flex items-baseline justify-between text-[11px]">
+              <span className="text-ink-muted">Elevation</span>
+              <span className="font-mono text-[10.5px] text-ink-faint tabular-nums">
+                {Math.round(elevation)}°
+              </span>
+            </span>
             <input
               type="range"
               min={MIN_ELEVATION}
               max={MAX_ELEVATION}
               step={LIGHTING_LIMITS.elevation.step}
               value={Math.round(elevation)}
+              aria-label="Key light elevation in degrees"
               onChange={(event) => setLighting({ elevation: Number(event.target.value) })}
-              className="w-full accent-[var(--color-accent)]"
+              className="aura-range"
             />
           </label>
-          <p className="text-[10.5px] leading-tight text-ink-faint">
-            Drag to aim the key light. Rings mark 60° and 30° elevation.
-          </p>
         </div>
       </div>
     </div>

@@ -53,7 +53,7 @@ export const FINISHES: Record<FinishId, FinishDef> = {
   leather: {
     id: 'leather',
     label: 'Leather',
-    hint: 'Full-grain, warm sheen',
+    hint: 'Full-grain sheen',
     roughness: 0.64,
     metalness: 0,
     normalMap: 'leatherNormal',
@@ -68,7 +68,7 @@ export const FINISHES: Record<FinishId, FinishDef> = {
   brushed: {
     id: 'brushed',
     label: 'Brushed metal',
-    hint: 'Anisotropic machined grain',
+    hint: 'Machined grain',
     roughness: 0.36,
     metalness: 1,
     roughnessMap: 'brushedRoughness',
@@ -84,7 +84,7 @@ export const FINISHES: Record<FinishId, FinishDef> = {
   fabric: {
     id: 'fabric',
     label: 'Fabric',
-    hint: 'Acoustic weave, velvet rim',
+    hint: 'Acoustic weave',
     roughness: 0.88,
     metalness: 0,
     normalMap: 'fabricNormal',

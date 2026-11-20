@@ -25,3 +25,7 @@ export function formatPrice(value: number): string {
 export function finishLabel(finish: FinishId): string {
   return FINISHES[finish].label
 }
+
+export function finishUpcharge(finish: FinishId): number {
+  return FINISH_UPCHARGE[finish]
+}
