@@ -26,7 +26,7 @@ function Backdrop() {
   const invalidate = useThree((state) => state.invalidate)
 
   useEffect(() => {
-    gl.setClearColor(theme === 'dark' ? '#0d0d0c' : '#fbf8f3', 0)
+    gl.setClearColor(theme === 'dark' ? '#0b0b0a' : '#f5f3ee', 0)
     invalidate()
   }, [gl, theme, invalidate])
 

@@ -1,38 +1,43 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-display: 'Fraunces', ui-serif, Georgia, serif;
+  --font-display: 'Instrument Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Dark is the default. A 3D viewport reads best when the product is the
-     brightest thing on screen. */
-  --color-bg: #0d0d0c;
-  --color-surface: #161615;
-  --color-surface-2: #1f1f1e;
-  --color-line: #2e2e2c;
-  --color-line-strong: #454542;
-  --color-ink: #f3f0ea;
-  --color-ink-muted: #a5a099;
-  --color-ink-faint: #6f6a63;
+  /* Dark is the default studio canvas: quiet matte obsidian so the product
+     materials and specular reflections remain the primary visual signal. */
+  --color-bg: #0b0b0a;
+  --color-surface: #131312;
+  --color-surface-2: #1c1c1a;
+  --color-line: #262623;
+  --color-line-strong: #3d3d38;
+  --color-ink: #f4f2ed;
+  --color-ink-muted: #a6a198;
+  --color-ink-faint: #847f77;
   --color-accent: #ff7a00;
-  --color-accent-soft: #3a2410;
-  --color-on-accent: #1a1208;
+  --color-accent-soft: #2e1e10;
+  --color-on-accent: #16100a;
 
-  --radius-panel: 18px;
+  --radius-panel: 20px;
+  --shadow-panel: 0 20px 48px -18px rgba(0, 0, 0, 0.58);
+  --shadow-pill: 0 12px 32px -12px rgba(0, 0, 0, 0.45);
 }
 
 :root.theme-light {
-  --color-bg: #fbf8f3;
-  --color-surface: #ffffff;
-  --color-surface-2: #f4efe7;
-  --color-line: #e5ddd1;
-  --color-line-strong: #cbbfae;
-  --color-ink: #241a10;
-  --color-ink-muted: #6b6257;
-  --color-ink-faint: #948b7f;
-  --color-accent-soft: #ffe8d1;
-  --color-on-accent: #241a10;
+  --color-bg: #f5f3ee;
+  --color-surface: #fcfbf8;
+  --color-surface-2: #ede9e0;
+  --color-line: #e2ddd3;
+  --color-line-strong: #c5bdb0;
+  --color-ink: #171512;
+  --color-ink-muted: #5a544c;
+  --color-ink-faint: #6c655c;
+  --color-accent: #d96000;
+  --color-accent-soft: #fae9d8;
+  --color-on-accent: #ffffff;
+  --shadow-panel: 0 12px 32px -12px rgba(23, 21, 18, 0.08), 0 1px 3px rgba(23, 21, 18, 0.04);
+  --shadow-pill: 0 8px 24px -10px rgba(23, 21, 18, 0.08), 0 1px 2px rgba(23, 21, 18, 0.04);
 }
 
 html,
@@ -46,14 +51,16 @@ body {
   background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overscroll-behavior: none;
 }
 
 *:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 /* The canvas is a sibling of the UI, never a parent: react-three-fiber sets
@@ -63,12 +70,101 @@ canvas {
   touch-action: none;
 }
 
+/* Hairline studio range slider — consistent across Chromium, WebKit, Firefox. */
+.aura-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.aura-range::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 999px;
+  background: var(--color-line-strong);
+}
+
+.aura-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -5.5px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  border: 2px solid var(--color-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease;
+}
+
+.aura-range:hover::-webkit-slider-thumb {
+  transform: scale(1.16);
+}
+
+.aura-range:active::-webkit-slider-thumb {
+  transform: scale(1.06);
+  background: var(--color-accent);
+}
+
+.aura-range::-moz-range-track {
+  height: 2px;
+  border-radius: 999px;
+  background: var(--color-line-strong);
+}
+
+.aura-range::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  border: 2px solid var(--color-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease;
+}
+
+.aura-range:hover::-moz-range-thumb {
+  transform: scale(1.16);
+}
+
+/* Subtle panel scrollbar */
+.aura-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+.aura-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.aura-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.aura-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-line-strong);
+  border-radius: 999px;
+}
+
+/* Hide scrollbars on horizontal pill rails while keeping scrollability */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
