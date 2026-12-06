@@ -1,8 +1,7 @@
-import { FINISHES, type FinishId } from '../config/finishes'
+import { FINISHES, FINISHES_FOR_ZONE, FINISH_IDS, type FinishId } from '../config/finishes'
 import { VIEW_BY_ID, type ViewId } from '../config/views'
 import { ZONES } from '../config/product.manifest'
 import {
-  DEFAULT_LIGHTING,
   LIGHTING_LIMITS,
   defaultConfig,
   type ConfigSnapshot,
@@ -19,7 +18,7 @@ const FINISH_CODES: Record<FinishId, string> = {
 }
 const CODE_TO_FINISH = Object.fromEntries(
   Object.entries(FINISH_CODES).map(([k, v]) => [v, k as FinishId]),
-) as Record<string, FinishId>
+) as Partial<Record<string, FinishId>>
 
 const ENV_PRESETS: EnvPreset[] = ['studio', 'softbox', 'sunset', 'rim']
 
@@ -60,11 +59,14 @@ export function parseConfig(search: string): { config: ConfigSnapshot; matched: 
       config.zones[zone.id].color = `#${raw.toLowerCase()}`
       matched = true
     }
-    const code = finishes?.[i]
-    const finish = code ? CODE_TO_FINISH[code] : undefined
-    if (finish && FINISHES[finish]) {
-      config.zones[zone.id].finish = finish
-      matched = true
+    if (zone.kind === 'color+finish') {
+      const code = finishes?.[i]
+      const finish = code ? CODE_TO_FINISH[code] : undefined
+      const allowed = FINISHES_FOR_ZONE[zone.id] ?? FINISH_IDS
+      if (finish && FINISHES[finish] && allowed.includes(finish)) {
+        config.zones[zone.id].finish = finish
+        matched = true
+      }
     }
   })
 
@@ -139,5 +141,3 @@ export function writeStoredConfig(config: ConfigSnapshot): void {
     /* private mode, quota — not worth surfacing */
   }
 }
-
-export { DEFAULT_LIGHTING }

@@ -26,9 +26,8 @@ export function Scene() {
           shadow-map cost, and they stop the product reading as a floating
           object in a void.
 
-          `frames={1}` because a contact shadow depends on geometry, not
-          materials — recolouring the product must not rebuild it. The clear
-          flag it depends on is handled by <ContactShadowFix>.
+          The clear flag it depends on is handled by <ContactShadowFix> (which
+          also explains why `frames={1}` is intentionally omitted).
 
           `far` is the depth range above the plane that contributes; at the
           default 10 the whole product casts into it and the shadow loses all

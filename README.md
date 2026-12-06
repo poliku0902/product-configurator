@@ -14,10 +14,11 @@ React 19, TypeScript, Vite, @react-three/fiber, drei, postprocessing, zustand, T
 
 ```bash
 npm install
-npm run asset      # regenerate public/models/aura-one.glb
 npm run dev        # http://localhost:5173
+npm run typecheck  # strict TypeScript check (tsc --noEmit)
 npm run build      # typecheck + production build
-npm run verify     # browser tests, needs a server on :4173
+npm run asset      # regenerate public/models/aura-one.glb
+npm run verify     # browser WebGL tests, needs a server on :4173
 npm run gif        # re-record demo.gif from the live site
 ```
 
@@ -72,7 +73,7 @@ needs `FileReader` for the binary path, which Node doesn't have, so the script s
 **No texture files either.** Normal and roughness maps are built into `Uint8Array` buffers on
 first use in `proceduralTextures.ts`: tiling value noise through an fBm stack, then a
 central-difference pass to turn the height field into a tangent-space normal map. It's
-synchronous because the source is a loop over a 256x256 buffer rather than a fetch, which
+synchronous because the source is a loop over a 512x512 buffer rather than a fetch, which
 removes the async texture-cache race instead of working around it.
 
 **Framing is solved rather than hand-tuned.** `lib/framing.ts` projects the eight corners of a
@@ -134,13 +135,13 @@ Bundle sizes:
 
 | Chunk | Raw | Gzip |
 | --- | --- | --- |
-| `index.js` (shell, UI, state) | 241 KB | 74.5 KB |
+| `index.js` (shell, UI, state) | 241 KB | 74.6 KB |
 | `CanvasStage.js` (three, R3F, postprocessing) | 1,259 KB | 373 KB |
 | `index.css` | 38 KB | 7.2 KB |
-| `aura-one.glb` | 368 KB | 129 KB |
+| `aura-one.glb` | 777 KB | 390 KB |
 
 The canvas is behind a `React.lazy` boundary, so about a megabyte of graphics code stays off the
-critical path: the shell, panel and loading overlay paint from the 72 KB chunk while the 3D
+critical path: the shell, panel and loading overlay paint from the 74.6 KB chunk while the 3D
 bundle streams in behind them. I left chunking to that boundary rather than writing
 `manualChunks` rules, since splitting `three` out of a chunk that only `three` uses would add a
 request without moving anything off the critical path.
@@ -183,7 +184,7 @@ live GPU objects on `window.__aura`, because a screenshot of a blank canvas pass
 
 - `renderer.info` is read after a direct scene render that bypasses the composer. Otherwise it
   reports 1 draw call and 1 triangle, which is the composer's final fullscreen pass, for a scene
-  that drew 14,464.
+  that drew 68,306.
 - The framebuffer is read back and hashed, so "the colour changed" means it reached the screen
   rather than just the material object.
 - Product bounds are measured per view at 1440x900 and 390x844. A view whose bounds touch the
@@ -192,7 +193,7 @@ live GPU objects on `window.__aura`, because a screenshot of a blank canvas pass
 - Idle render count has to be exactly zero, polled until the page is genuinely quiet rather than
   slept for a fixed time.
 
-Screenshots and `report.json` land in `verification/`.
+Screenshots and `report.json` are written locally to `verification/` (gitignored).
 
 ## Deploying
 
@@ -239,7 +240,7 @@ src/
   lib/                   framing solver, pricing, colour, hooks
   components/canvas/     scene, model, camera rig, lighting, effects
   components/ui/         panel, swatches, finish picker, light dial, sheet
-verification/            screenshots and report.json from the last run
+verification/            gitignored screenshots and report.json from npm run verify
 ```
 
 Adding a sixth configurable zone means adding one entry to `ZONES` in
@@ -258,4 +259,6 @@ material lookup and price line is generated from that array.
 
 `window.__aura` is the live scene graph if you want to poke at it in the console.
 
-AURA One is a made-up product. Nothing here is for sale.
+## License
+
+[MIT](LICENSE) — AURA One is a made-up product. Nothing here is for sale.

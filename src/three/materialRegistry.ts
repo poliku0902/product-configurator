@@ -68,16 +68,20 @@ export function getMaterial(zone: ZoneId): THREE.MeshPhysicalMaterial | undefine
 }
 
 /**
- * Materials and their maps are ours to dispose — react-three-fiber only
- * auto-disposes objects it created itself, and these are clones.
+ * Materials are ours to dispose — react-three-fiber only auto-disposes objects
+ * it created itself, and these are dedicated instances created in
+ * `buildRegistry`. Procedural `normalMap` and `roughnessMap` textures are
+ * cached singletons owned by `proceduralTextures.ts`, so we detach rather than
+ * disposing them here (avoiding stale disposed textures across StrictMode
+ * remounts or zones sharing a finish).
  */
 export function disposeRegistry() {
   for (const material of registry.values()) {
     material.map?.dispose()
-    material.normalMap?.dispose()
-    material.roughnessMap?.dispose()
     material.metalnessMap?.dispose()
     material.aoMap?.dispose()
+    material.normalMap = null
+    material.roughnessMap = null
     material.dispose()
   }
   registry.clear()

@@ -1,4 +1,5 @@
 import { useStore } from 'zustand'
+import { serializeConfig } from '../../store/urlState'
 import { useConfiguratorStore } from '../../store/useConfiguratorStore'
 import { useToast } from '../../store/useToast'
 import { IconRedo, IconReset, IconShare, IconUndo } from './icons'
@@ -18,7 +19,11 @@ export function ActionBar() {
   const canRedo = useStore(useConfiguratorStore.temporal, (state) => state.futureStates.length > 0)
 
   const share = async () => {
-    const url = window.location.href
+    const { zones, view, lighting } = useConfiguratorStore.getState()
+    const query = serializeConfig({ zones, view, lighting })
+    const relative = `?${query}${window.location.hash}`
+    const url = `${window.location.origin}${window.location.pathname}${relative}`
+    window.history.replaceState(null, '', relative)
     try {
       await navigator.clipboard.writeText(url)
       showToast('Configuration link copied')

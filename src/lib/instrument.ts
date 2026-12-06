@@ -8,9 +8,17 @@
  *
  *   localStorage.setItem('aura:instrument', '1')
  */
-const ENABLED =
-  typeof window !== 'undefined' &&
-  (import.meta.env.DEV || window.localStorage.getItem('aura:instrument') === '1')
+function isInstrumentationEnabled(): boolean {
+  if (typeof window === 'undefined') return false
+  if (import.meta.env.DEV) return true
+  try {
+    return window.localStorage.getItem('aura:instrument') === '1'
+  } catch {
+    return false
+  }
+}
+
+const ENABLED = isInstrumentationEnabled()
 
 export const renderCounts: Record<string, number> = {}
 

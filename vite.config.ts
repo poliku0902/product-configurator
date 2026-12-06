@@ -4,11 +4,6 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  // The publishing sandbox reaches the server through a reverse-proxy domain, so
-  // Vite has to accept that Host header. Without this it answers
-  // "Blocked request. This host is not allowed."
-  server: { host: '0.0.0.0', allowedHosts: true },
-  preview: { host: '0.0.0.0', allowedHosts: true },
   build: {
     target: 'es2022',
     // No manual chunking: the canvas sits behind a React.lazy boundary, so the

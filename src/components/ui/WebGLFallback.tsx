@@ -30,7 +30,7 @@ export function WebGLFallback() {
           </li>
         </ul>
         <p className="mt-4 border-t border-line pt-4 text-[11.5px] text-ink-faint">
-          The rest of the interface is intact — only the 3D viewport is unavailable.
+          Reload the page once WebGL is enabled to launch the interactive 3D studio.
         </p>
       </div>
     </div>

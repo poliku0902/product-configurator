@@ -16,7 +16,6 @@ export type Theme = 'dark' | 'light'
 
 export interface UiState {
   activeZone: ZoneId
-  panelOpen: boolean
   /** Flipped by the performance monitor when frames start slipping. */
   quality: Quality
   theme: Theme
@@ -32,7 +31,6 @@ export interface ConfiguratorState extends ConfigSnapshot {
   setLighting: (patch: Partial<LightingState>) => void
 
   setActiveZone: (zone: ZoneId) => void
-  setPanelOpen: (open: boolean) => void
   setQuality: (quality: Quality) => void
   setTheme: (theme: Theme) => void
   toggleStats: () => void
@@ -52,7 +50,6 @@ export const useConfiguratorStore = create<ConfiguratorState>()(
         lighting: initial.lighting,
         ui: {
           activeZone: 'shell',
-          panelOpen: false,
           quality: 'high',
           theme: 'dark',
           showStats: false,
@@ -73,7 +70,6 @@ export const useConfiguratorStore = create<ConfiguratorState>()(
         setLighting: (patch) => set((state) => ({ lighting: { ...state.lighting, ...patch } })),
 
         setActiveZone: (activeZone) => set((state) => ({ ui: { ...state.ui, activeZone } })),
-        setPanelOpen: (panelOpen) => set((state) => ({ ui: { ...state.ui, panelOpen } })),
         setQuality: (quality) =>
           set((state) => (state.ui.quality === quality ? state : { ui: { ...state.ui, quality } })),
         setTheme: (theme) => set((state) => ({ ui: { ...state.ui, theme } })),
